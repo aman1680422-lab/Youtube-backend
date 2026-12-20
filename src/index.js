@@ -3,12 +3,21 @@
 import dotenv from 'dotenv'
 import connectDB from './db/dbConn.js';
 
-dotenv.config({ path: './env' })     // specifying path to .env folder
+dotenv.config({ path: "./.env" })     // specifying path to .env folder
 
 
 
 
 connectDB()
+.then(() => {
+    app.listen(process.env.PORT || 3000, () => {
+        console.log(`server is running on : 
+            ${process.env.PORT}`)
+    })
+})                                        //connectDB() returns a promise which is resoved in .then with help of callback {() => {}}
+.catch((error)=> {
+    console.log("mongoDB connection failed !!!", error)
+} )
 
 
 
